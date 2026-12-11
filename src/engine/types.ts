@@ -233,3 +233,26 @@ export interface ClinchResult {
   /** true if proven exactly; false if inferred from 100%/0% of sims (shown with '~') */
   exact: boolean
 }
+
+// ---------- Bracket contract (built by engine/playoffs.ts, drawn by the UI) ----------
+
+export type PlayoffRound = 'WC' | 'DIV' | 'CONF' | 'SB'
+
+/**
+ * Slot ids: WC: `${conf}-WC-2` (2v7), `${conf}-WC-3` (3v6), `${conf}-WC-4` (4v5);
+ * DIV: `${conf}-DIV-1` (#1 vs lowest remaining seed), `${conf}-DIV-2` (other two);
+ * CONF: `${conf}-CONF`; Super Bowl: 'SB'.
+ */
+export interface BracketGame {
+  slot: BracketSlot
+  round: PlayoffRound
+  conference: Conference | null // null for SB
+  home?: TeamId // higher seed (SB: AFC team listed as home for display only; neutral site)
+  away?: TeamId
+  homeSeed?: number
+  awaySeed?: number
+  /** P(home wins) if both teams known */
+  homeProb?: number
+  /** user pick for this slot, if any and still valid for this matchup */
+  winner?: TeamId
+}
